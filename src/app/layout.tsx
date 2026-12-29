@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navber from "./homepage/Navber";
-import BannerSection from "./BannerSection/page";
-import HeroSection from "./homepage/HeroSection";
-import ProductCard from "./homepage/ProductCard";
+
 import { PlanProvider } from "./context/PlanContext";
 import { ToastContainer } from "react-toastify";
 import Footer from "./homepage/Footer";

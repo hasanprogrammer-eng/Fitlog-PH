@@ -36,7 +36,7 @@ const WorkoutDetailsPage = async ({
     ["SETS", workout.sets],
     ["REPS", workout.reps],
     ["DURATION", workout.duration],
-    ["CALORIES", workout.calories ? `${workout.calories} kcal` : undefined],
+    ["CALORIES", workout.caloriesBurned ? `${workout.caloriesBurned} kcal` : undefined],
     ["RATING", workout.rating],
   ];
 
@@ -45,7 +45,7 @@ const WorkoutDetailsPage = async ({
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-2">
 
         {/* Workout Image */}
-        <div className="relative h-[450px] overflow-hidden rounded-xl md:h-[550px]">
+        <div className="relative h-112 overflow-hidden rounded-xl md:h-137">
           <Image
             src={workout.image}
             alt={workout.name}

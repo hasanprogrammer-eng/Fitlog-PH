@@ -52,23 +52,27 @@ export const PlanProvider = ({
 
   // Load data from localStorage
   useEffect(() => {
+  const frame = requestAnimationFrame(() => {
     try {
       const storedPlan = localStorage.getItem("fitlog-plan");
       const storedSaved = localStorage.getItem("fitlog-saved");
 
       if (storedPlan) {
-        setPlan(JSON.parse(storedPlan));
+        setPlan(JSON.parse(storedPlan) as IWorkout[]);
       }
 
       if (storedSaved) {
-        setSaved(JSON.parse(storedSaved));
+        setSaved(JSON.parse(storedSaved) as IWorkout[]);
       }
     } catch (error) {
       console.error("Failed to load FitLog data:", error);
     } finally {
       setLoaded(true);
     }
-  }, []);
+  });
+
+  return () => cancelAnimationFrame(frame);
+}, []);
 
   // Save data to localStorage
   useEffect(() => {
