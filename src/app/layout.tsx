@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import Navber from "./homepage/Navber";
+import BannerSection from "./BannerSection/page";
+import HeroSection from "./homepage/HeroSection";
+import ProductCard from "./homepage/ProductCard";
+import { PlanProvider } from "./context/PlanContext";
+import { ToastContainer } from "react-toastify";
+import Footer from "./homepage/Footer";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  
 });
 
 const geistMono = Geist_Mono({
@@ -23,7 +30,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PlanProvider>
+      <Navber/>
+      
+        {children}
+        <Footer></Footer>
+        <ToastContainer
+        position="top-right"
+        autoClose={2500}
+        theme="dark"
+        ></ToastContainer>
+        </PlanProvider>
+        </body>
     </html>
   );
 }
